@@ -26,9 +26,9 @@ flowchart TD
 
 | 단계 | 관찰 | 이 단계로 알 수 있는 것 |
 | --- | --- | --- |
-| Host/Origin 네 조합으로 `initialize` 요청 | **4/4가 `200`** | 서버의 요청 헤더 검사가 빠짐 |
+| [Host/Origin 네 조합](public_receipts/default_http_result.json)으로 `initialize` 요청 | **4/4가 `200`** | 서버의 요청 헤더 검사가 빠짐 |
 | 외부 Host·Origin으로 두 HTTP 경로의 `find` 호출 | **합성 마커 반환** | 단순 연결을 넘어 DB 읽기 도구까지 실행 |
-| 사설 주소 페이지를 통제된 Chrome에서 열기 | DNS 캐시 만료 뒤 루프백 도달, **시험 수집기에서 마커 확인** | 브라우저를 통한 경로 재현 |
+| 사설 주소 페이지를 통제된 Chrome에서 열기 | DNS 캐시 만료 뒤 루프백 도달, **시험 수집기에서 마커 확인** | [브라우저 결과](public_receipts/browser_results_redacted.json)로 경로 확인 |
 | 공용 인터넷 출처로 같은 시도 | 브라우저의 public-address 제어가 차단 | 공용 출처 공격은 이 실험으로 입증되지 않음 |
 
 ## 배운 점
@@ -37,8 +37,17 @@ flowchart TD
 - **HTTP `200`만으로 브라우저 공격을 주장할 수 없다.** 헤더 실험 다음에 실제 Chrome과 합성 데이터 마커로 확인했다.
 - **성립 조건을 결과와 함께 써야 한다.** 이 재현은 기본 `stdio`가 아닌 *선택적 HTTP 전송*과 사설 주소 페이지 조건에서 이뤄졌다.
 
-**대응:** 기본 `stdio` 사용, 또는 HTTP 앞단에서 Host/Origin 검증과 인증을 적용한다. 비밀 헤더 가드도 시험했으며, 구성 방법은 [기술 기록](TECHNICAL_OVERVIEW_KO.md)에 남겼다.
+**대응:** 기본 `stdio` 사용, 또는 HTTP 앞단에서 Host/Origin 검증과 인증을 적용한다. [비밀 헤더 가드 대조](public_receipts/header_guard_result.json)에서는 무토큰 요청이 `403`이었다.
 
 **공개 상태:** 비공개 제보 `GHSA-956r-x8xm-h433`은 유지관리자가 종료했다. 3.3.0의 관련 코드는 **2026-11-14 대조 시점**에 바뀌지 않았다. 실제 고객 데이터나 공용 인터넷 출처의 성공은 주장하지 않는다.
 
-[자세한 기술 기록과 재현 범위](TECHNICAL_OVERVIEW_KO.md) · [라이선스](LICENSE)
+## 자료
+
+| 파일 | 확인할 내용 |
+| --- | --- |
+| [HTTP 헤더 대조](public_receipts/default_http_result.json) | 네 조합의 초기화 응답과 두 도구 경로의 합성 마커 |
+| [Chrome 결과](public_receipts/browser_results_redacted.json) | 창을 띄운 실행·headless 실행·공용 출처 차단 대조 |
+| [헤더 보호 대조](public_receipts/header_guard_result.json) | 토큰 유무에 따른 `403`/`200` |
+| [상세 기술 기록](TECHNICAL_OVERVIEW_KO.md) | 코드 위치, 재현 조건, 대응과 제보 상태 |
+
+브라우저 JSON은 제보용 결과에서 시험 장비 주소·호스트명·원시 네트워크 배열을 제거한 축약본이다. 실행 가능한 리바인딩 페이지는 공개하지 않았다.

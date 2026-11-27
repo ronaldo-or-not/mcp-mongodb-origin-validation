@@ -1,0 +1,51 @@
+{
+  "package": "mongodb-mcp-server",
+  "version": "3.2.2",
+  "local_connect_address": "127.0.0.1:3000",
+  "sent_host": "attacker.example:3000",
+  "sent_origin": "http://attacker.example:3000",
+  "initialize_http_status": 200,
+  "tools_list_http_status": 200,
+  "insert_many_tool_exposed": true,
+  "list_connections_http_status": 200,
+  "find_http_status": 200,
+  "marker_returned": true,
+  "modern_find_http_status": 200,
+  "modern_marker_returned": true,
+  "database": "poc",
+  "collection": "private_records",
+  "synthetic_marker": "synthetic-mongo-secret-20261108",
+  "boundary_matrix": {
+    "loopback_host_no_origin": {
+      "sent_host": "127.0.0.1:3000",
+      "sent_origin": null,
+      "http_status": 200,
+      "initialized": true
+    },
+    "foreign_host_no_origin": {
+      "sent_host": "attacker.example:3000",
+      "sent_origin": null,
+      "http_status": 200,
+      "initialized": true
+    },
+    "loopback_host_foreign_origin": {
+      "sent_host": "127.0.0.1:3000",
+      "sent_origin": "http://attacker.example:3000",
+      "http_status": 200,
+      "initialized": true
+    },
+    "foreign_host_foreign_origin": {
+      "sent_host": "attacker.example:3000",
+      "sent_origin": "http://attacker.example:3000",
+      "http_status": 200,
+      "initialized": true
+    }
+  },
+  "direct_cross_origin_cors_preflight": {
+    "http_status": 200,
+    "access_control_allow_origin": null,
+    "access_control_allow_methods": null,
+    "access_control_allow_headers": null
+  },
+  "server_boundary_gap_reproduced": true
+}

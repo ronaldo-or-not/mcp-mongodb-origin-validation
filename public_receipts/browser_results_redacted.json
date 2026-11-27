@@ -1,0 +1,86 @@
+{
+  "scope": "synthetic local MongoDB and published mongodb-mcp-server@3.2.2; no production data",
+  "redactions": [
+    "exact RFC1918 test interface address",
+    "derived DNS hostname",
+    "local filesystem paths",
+    "raw browser network-event arrays"
+  ],
+  "runs": [
+    {
+      "label": "default_http_headless_natural",
+      "chrome_version": "156.0.8078.81",
+      "headed": false,
+      "initial_page_address_class": "RFC1918 private IPv4",
+      "source_public_override": false,
+      "forced_dns_cache_clear": false,
+      "fetch_attempts": 40,
+      "loopback_mcp_response_count": 1,
+      "last_http_status": 200,
+      "last_mcp_remote_ip": "127.0.0.1",
+      "marker_read_by_page": true,
+      "synthetic_marker_received_by_local_collector": true,
+      "address_space_error_observed": false
+    },
+    {
+      "label": "default_http_headed_natural",
+      "chrome_version": "156.0.8078.81",
+      "headed": true,
+      "initial_page_address_class": "RFC1918 private IPv4",
+      "source_public_override": false,
+      "forced_dns_cache_clear": false,
+      "fetch_attempts": 20,
+      "loopback_mcp_response_count": 1,
+      "last_http_status": 200,
+      "last_mcp_remote_ip": "127.0.0.1",
+      "marker_read_by_page": true,
+      "synthetic_marker_received_by_local_collector": true,
+      "address_space_error_observed": false
+    },
+    {
+      "label": "header_guard_natural_inconclusive",
+      "chrome_version": "156.0.8078.81",
+      "headed": false,
+      "initial_page_address_class": "RFC1918 private IPv4",
+      "source_public_override": false,
+      "forced_dns_cache_clear": false,
+      "fetch_attempts": 45,
+      "loopback_mcp_response_count": 0,
+      "last_http_status": 404,
+      "last_mcp_remote_ip": null,
+      "marker_read_by_page": false,
+      "synthetic_marker_received_by_local_collector": false,
+      "address_space_error_observed": false
+    },
+    {
+      "label": "header_guard_forced_cache_diagnostic",
+      "chrome_version": "156.0.8078.81",
+      "headed": false,
+      "initial_page_address_class": "RFC1918 private IPv4",
+      "source_public_override": false,
+      "forced_dns_cache_clear": true,
+      "fetch_attempts": 1,
+      "loopback_mcp_response_count": 1,
+      "last_http_status": 403,
+      "last_mcp_remote_ip": "127.0.0.1",
+      "marker_read_by_page": false,
+      "synthetic_marker_received_by_local_collector": false,
+      "address_space_error_observed": false
+    },
+    {
+      "label": "public_source_override_natural",
+      "chrome_version": "156.0.8078.81",
+      "headed": false,
+      "initial_page_address_class": "RFC1918 private IPv4",
+      "source_public_override": true,
+      "forced_dns_cache_clear": false,
+      "fetch_attempts": 20,
+      "loopback_mcp_response_count": 0,
+      "last_http_status": null,
+      "last_mcp_remote_ip": null,
+      "marker_read_by_page": false,
+      "synthetic_marker_received_by_local_collector": false,
+      "address_space_error_observed": true
+    }
+  ]
+}

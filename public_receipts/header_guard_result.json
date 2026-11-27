@@ -1,0 +1,9 @@
+{
+  "configuration": "published CLI 3.2.2 --transport http, with synthetic x-lab-token header guard",
+  "foreign_host_and_origin": "attacker.example:3000",
+  "legacy_without_token_status": 403,
+  "legacy_with_token_status": 200,
+  "modern_without_token_status": 403,
+  "modern_with_token_status": 200,
+  "modern_with_token_marker_returned": true
+}

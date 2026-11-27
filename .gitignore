@@ -1,4 +1,5 @@
-# Never commit the browser DNS-rebinding harness / collector / evidence (withheld)
+# Keep the browser DNS-rebinding harness, collector, and full evidence private.
+# public_receipts/ contains reviewed, redacted result summaries only.
 rebind*/
 *collector*
 *playwright*
